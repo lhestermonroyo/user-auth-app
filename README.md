@@ -1,50 +1,57 @@
-# Welcome to your Expo app 👋
+# User Auth Expo App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A simple Expo React Native app with user authentication (login, signup, protected home screen) using React Context and file-based routing.
 
-## Get started
+---
 
-1. Install dependencies
+## Setup Instructions (Summary)
+
+1. **Install dependencies**
 
    ```bash
    npm install
+   # or
+   yarn install
    ```
 
-2. Start the app
+2. **Start the development server**
 
    ```bash
-   npx expo start
+   npx expo start --clear
    ```
 
-In the output, you'll find options to open the app in a
+   - Use the QR code to open on a device, or run in an emulator/simulator.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Implemented Features
 
-## Get a fresh project
+- **User Authentication**
+  - Signup and login screens with form validation
+  - Error handling and feedback for invalid credentials
+  - Auth state managed via React Context
+  - Session persistence using AsyncStorage
 
-When you're ready, run:
+- **Protected Home Screen**
+  - Redirects unauthenticated users to login
+  - Displays user info (name, email, user ID)
+  - Logout functionality
 
-```bash
-npm run reset-project
-```
+- **Reusable Components**
+  - Custom form input, error alert, and loading indicator
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- **Navigation**
+  - File-based routing with Expo Router
+  - Tab navigation structure
 
-## Learn more
+- **Keyboard Adaptability**
+  - Uses `KeyboardAvoidingView` for smooth keyboard handling on both iOS and Android during form input
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Project Structure
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `app/` — Main app screens and routing
+- `components/` — Reusable UI components
+- `context/` — Auth context provider
+- `util/` — Storage utilities
